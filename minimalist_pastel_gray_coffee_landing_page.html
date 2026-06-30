@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOOTHE - Minimalist Pastel Gray Coffee Space</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            light: '#F4F4F3',   // เทาพาสเทลอ่อนมาก (Warm Gray)
+                            cream: '#FAF9F6',   // ขาวครีมสบายตา (Alabaster)
+                            gray: '#E1E0DC',    // เทาพาสเทลกลาง (Stone Gray)
+                            dark: '#3A3A3A',    // ชาร์โคลเข้มสำหรับตัวหนังสือ
+                            accent: '#8C8275',  // น้ำตาลหม่นพาสเทล
+                            hover: '#736B60',
+                            border: '#EBEAE6'
+                        }
+                    },
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                        sans: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #FAF9F6;
+            color: #3A3A3A;
+        }
+        h1, h2, h3, h4, .font-prompt {
+            font-family: 'Prompt', sans-serif;
+        }
+        /* Custom smooth transition */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Hide scrollbar for interactive element if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-pastel-accent selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-pastel-cream/80 backdrop-blur-md border-b border-pastel-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-prompt font-semibold tracking-widest text-pastel-dark flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-pastel-accent text-pastel-cream flex items-center justify-center text-sm">S</span>
+                        SOOTHE.
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-prompt font-medium text-pastel-dark/80 hover:text-pastel-accent transition-all-300">หน้าแรก</a>
+                    <a href="#about" class="text-sm font-prompt font-medium text-pastel-dark/80 hover:text-pastel-accent transition-all-300">เรื่องราวของเรา</a>
+                    <a href="#menu" class="text-sm font-prompt font-medium text-pastel-dark/80 hover:text-pastel-accent transition-all-300">เมนูแนะนำ</a>
+                    <a href="#customize" class="text-sm font-prompt font-medium text-pastel-dark/80 hover:text-pastel-accent transition-all-300">ออกแบบกาแฟ</a>
+                    <a href="#contact" class="text-sm font-prompt font-medium text-pastel-dark/80 hover:text-pastel-accent transition-all-300">ติดต่อเรา</a>
+                </div>
+                <!-- Booking CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-pastel-dark text-pastel-cream text-xs font-prompt tracking-wider uppercase font-medium hover:bg-pastel-accent transition-all-300 shadow-sm">
+                        จองโต๊ะ / ติดต่อ
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button type="button" onclick="toggleMobileMenu()" class="text-pastel-dark hover:text-pastel-accent focus:outline-none p-2" aria-label="Toggle Menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-cream/95 backdrop-blur-lg border-b border-pastel-border transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-3 shadow-inner">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-prompt font-medium text-pastel-dark/80 hover:bg-pastel-light hover:text-pastel-accent transition-all-300">หน้าแรก</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-prompt font-medium text-pastel-dark/80 hover:bg-pastel-light hover:text-pastel-accent transition-all-300">เรื่องราวของเรา</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-prompt font-medium text-pastel-dark/80 hover:bg-pastel-light hover:text-pastel-accent transition-all-300">เมนูแนะนำ</a>
+                <a href="#customize" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-prompt font-medium text-pastel-dark/80 hover:bg-pastel-light hover:text-pastel-accent transition-all-300">ออกแบบกาแฟ</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-prompt font-medium text-pastel-dark/80 hover:bg-pastel-light hover:text-pastel-accent transition-all-300">ติดต่อเรา</a>
+                <div class="pt-4 border-t border-pastel-border">
+                    <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center px-4 py-3 rounded-full bg-pastel-dark text-pastel-cream text-sm font-prompt tracking-wider font-medium hover:bg-pastel-accent transition-all-300 shadow-sm">
+                        จองโต๊ะ / ติดต่อ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen pt-20 flex items-center overflow-hidden bg-gradient-to-br from-pastel-cream via-pastel-light to-pastel-gray/50">
+        <!-- Abstract Background Ornaments -->
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-pastel-gray/30 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-pastel-accent/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content Column -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pastel-accent/10 text-pastel-accent text-xs font-prompt tracking-wider font-semibold uppercase animate-bounce">
+                        <i class="fa-solid fa-mug-hot"></i> Coffee Space & Slow Bar
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-prompt font-bold text-pastel-dark leading-tight tracking-tight">
+                        สัมผัสความละมุน ในโทนสี<span class="text-pastel-accent">เทาพาสเทล</span>อันแสนอบอุ่น
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-pastel-dark/70 font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        หลีกหนีความวุ่นวายมาพักผ่อนในบรรยากาศสไตล์นอร์ดิกมินิมอล ที่ผสมผสานความอบอุ่นของกาแฟคราฟท์สูตรพิเศษและการตกแต่งอันเรียบง่าย สบายสายตา
+                    </p>
+                    
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-pastel-dark text-pastel-cream font-prompt text-sm tracking-wider font-medium hover:bg-pastel-accent transition-all-300 shadow-md flex items-center justify-center gap-2">
+                            <span>สำรวจเมนูแนะนำ</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#customize" class="w-full sm:w-auto px-8 py-4 rounded-full border border-pastel-accent/30 bg-white/50 backdrop-blur-sm text-pastel-accent hover:text-pastel-dark font-prompt text-sm tracking-wider font-medium hover:border-pastel-dark transition-all-300 flex items-center justify-center gap-2">
+                            <span>ปรุงกาแฟของคุณเอง</span>
+                            <i class="fa-solid fa-sliders"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-6 pt-10 border-t border-pastel-border/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-prompt font-bold text-pastel-dark">100%</p>
+                            <p class="text-xs sm:text-sm text-pastel-dark/60 font-light">Organic Beans</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-prompt font-bold text-pastel-dark">15+</p>
+                            <p class="text-xs sm:text-sm text-pastel-dark/60 font-light">Signature Blends</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-prompt font-bold text-pastel-dark">4.9★</p>
+                            <p class="text-xs sm:text-sm text-pastel-dark/60 font-light">Google Reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Column (Main Coffee Shop & Cup Images) -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative w-full max-w-lg mx-auto">
+                        <!-- Decorative Frame Behind -->
+                        <div class="absolute -top-6 -left-6 w-full h-full border border-pastel-accent/20 rounded-2xl -z-10 translate-x-3 translate-y-3"></div>
+                        
+                        <!-- Main Coffee Shop Atmosphere Image -->
+                        <div class="relative overflow-hidden rounded-2xl shadow-xl border-4 border-white aspect-[4/5] bg-pastel-gray">
+                            <img id="hero-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Minimalist Coffee Shop Atmosphere" 
+                                 class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/800x1000/E1E0DC/3A3A3A?text=Soothe+Atmosphere'">
+                            
+                            <!-- Floating Card - Premium bean -->
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/80 backdrop-blur-md shadow-lg border border-white/50 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-lg bg-pastel-accent text-white flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h4 class="font-prompt font-semibold text-pastel-dark text-sm">Slow-Roasted Specialty</h4>
+                                    <p class="text-xs text-pastel-dark/70">คัดสรรเมล็ดกาแฟที่ดีที่สุด สดใหม่ทุกสัปดาห์</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Secondary Overlap Image (Close-up coffee cup) -->
+                        <div class="absolute -bottom-8 -right-8 w-44 h-44 hidden sm:block rounded-xl overflow-hidden border-4 border-white shadow-2xl bg-pastel-gray">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" 
+                                 alt="Close-up Latte Art" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/300x300/F4F4F3/3A3A3A?text=Latte+Art'">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-pastel-cream border-t border-b border-pastel-border/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Image Side -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-pastel-accent/10 rounded-3xl -rotate-3 scale-102"></div>
+                        <div class="relative overflow-hidden rounded-3xl shadow-lg border border-pastel-border bg-pastel-gray aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Slow Bar Brewing" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-all duration-500"
+                                 onerror="this.src='https://placehold.co/800x600/E1E0DC/3A3A3A?text=Slow+Bar+Brewing'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6 text-center lg:text-left">
+                    <span class="text-xs font-prompt tracking-widest font-bold text-pastel-accent uppercase">OUR PHILOSOPHY</span>
+                    <h2 class="text-3xl sm:text-4xl font-prompt font-bold text-pastel-dark">
+                        ปรุงแต่งด้วยใจ มินิมอลที่แท้จริง
+                    </h2>
+                    <p class="text-pastel-dark/70 leading-relaxed font-light">
+                        ที่ <strong class="font-medium text-pastel-dark">SOOTHE</strong> เราเชื่อว่ากาแฟหนึ่งแก้วสามารถเปลี่ยนวันธรรมดาให้กลายเป็นวันที่แสนพิเศษได้ การคั่วเมล็ดด้วยอุณหภูมิที่พอดี และการรินน้ำอย่างช้าๆ ผ่าน Slow Bar จะสกัดเอารสชาติและกลิ่นสัมผัสที่ดีที่สุดออกมา ในพื้นที่สีเทาพาสเทลแสนสงบแห่งนี้ เพื่อให้คุณได้รับความผ่อนคลายอย่างแท้จริง
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-left">
+                        <div class="flex items-start gap-3">
+                            <span class="p-2 rounded-lg bg-pastel-light text-pastel-accent"><i class="fa-solid fa-seedling text-lg"></i></span>
+                            <div>
+                                <h4 class="font-prompt font-semibold text-pastel-dark text-sm">Single Origin</h4>
+                                <p class="text-xs text-pastel-dark/60 mt-0.5">เมล็ดเดี่ยวคุณภาพส่งตรงจากเกษตรกรไทยและต่างประเทศ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="p-2 rounded-lg bg-pastel-light text-pastel-accent"><i class="fa-solid fa-heart-pulse text-lg"></i></span>
+                            <div>
+                                <h4 class="font-prompt font-semibold text-pastel-dark text-sm">Health-Conscious</h4>
+                                <p class="text-xs text-pastel-dark/60 mt-0.5">ตัวเลือกนมทางเลือก (Oat, Almond) และความหวานออร์แกนิก</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 SIGNATURE MENUS SECTION -->
+    <section id="menu" class="py-24 bg-pastel-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-prompt tracking-widest font-bold text-pastel-accent uppercase">SIGNATURE BREWS</span>
+                <h2 class="text-3xl sm:text-4xl font-prompt font-bold text-pastel-dark">3 เมนูแนะนําที่ไม่ควรพลาด</h2>
+                <div class="w-16 h-1 bg-pastel-accent mx-auto rounded-full"></div>
+                <p class="text-sm text-pastel-dark/60 font-light pt-2">
+                    รังสรรค์โดยบาริสต้าผู้เชี่ยวชาญ คัดสรรสูตรพิเศษเฉพาะตัวที่ตอบโจทย์ทั้งความนุ่มนวล ความเข้มข้น และสัมผัสที่ซับซ้อน
+                </p>
+            </div>
+
+            <!-- Menu Cards Grid (3 Menus) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Menu 1 -->
+                <div class="group bg-pastel-cream rounded-2xl overflow-hidden border border-pastel-border/60 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all-300 flex flex-col h-full">
+                    <div class="relative aspect-square overflow-hidden bg-pastel-gray">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500" 
+                             alt="Soothe Black Honey" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/500x500/E1E0DC/3A3A3A?text=Black+Honey'">
+                        <span class="absolute top-4 right-4 px-3 py-1 bg-pastel-cream/90 backdrop-blur-sm text-pastel-accent text-xs font-prompt font-medium rounded-full shadow-sm">
+                            Best Seller
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-prompt font-semibold text-pastel-dark">Soothe Black Honey</h3>
+                                <span class="text-lg font-prompt font-semibold text-pastel-accent">฿120</span>
+                            </div>
+                            <p class="text-xs text-pastel-dark/50 font-light flex items-center gap-1">
+                                <i class="fa-solid fa-mug-hot"></i> เอสเพรสโซเย็น • คั่วกลาง • น้ำผึ้งแท้
+                            </p>
+                            <p class="text-sm text-pastel-dark/70 font-light leading-relaxed pt-2">
+                                กาแฟดำอาราบิก้าแท้ ผสานความหวานหอมละมุนจากน้ำผึ้งดอกลำไยธรรมชาติ ให้ความสดชื่นตื่นตัวตลอดวัน
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="openQuickOrder('Soothe Black Honey', 120, 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full py-3 rounded-xl bg-pastel-light text-pastel-dark hover:bg-pastel-accent hover:text-white font-prompt text-xs font-medium tracking-wide transition-all-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i> ปรับระดับความหวาน & สั่งเลย
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu 2 -->
+                <div class="group bg-pastel-cream rounded-2xl overflow-hidden border border-pastel-border/60 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all-300 flex flex-col h-full">
+                    <div class="relative aspect-square overflow-hidden bg-pastel-gray">
+                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" 
+                             alt="Velvet Latte Macchiato" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/500x500/F4F4F3/3A3A3A?text=Velvet+Latte'">
+                        <span class="absolute top-4 right-4 px-3 py-1 bg-pastel-cream/90 backdrop-blur-sm text-pastel-accent text-xs font-prompt font-medium rounded-full shadow-sm">
+                            Signature
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-prompt font-semibold text-pastel-dark">Velvet Latte</h3>
+                                <span class="text-lg font-prompt font-semibold text-pastel-accent">฿135</span>
+                            </div>
+                            <p class="text-xs text-pastel-dark/50 font-light flex items-center gap-1">
+                                <i class="fa-solid fa-mug-hot"></i> นมละมุน • คั่วกลางค่อนเข้ม • คาราเมลซอส
+                            </p>
+                            <p class="text-sm text-pastel-dark/70 font-light leading-relaxed pt-2">
+                                นมเนื้อกำมะหยี่สูตรพิเศษสลับชั้นกับดับเบิ้ลช็อตเอสเพรสโซหอมนุ่ม และราดซอสคาราเมลคราฟท์โฮมเมด
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="openQuickOrder('Velvet Latte', 135, 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full py-3 rounded-xl bg-pastel-light text-pastel-dark hover:bg-pastel-accent hover:text-white font-prompt text-xs font-medium tracking-wide transition-all-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i> ปรับระดับความหวาน & สั่งเลย
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu 3 -->
+                <div class="group bg-pastel-cream rounded-2xl overflow-hidden border border-pastel-border/60 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all-300 flex flex-col h-full">
+                    <div class="relative aspect-square overflow-hidden bg-pastel-gray">
+                        <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=80&w=500" 
+                             alt="Creamy Dirty Coffee" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                             onerror="this.src='https://placehold.co/500x500/E1E0DC/3A3A3A?text=Dirty+Coffee'">
+                        <span class="absolute top-4 right-4 px-3 py-1 bg-pastel-cream/90 backdrop-blur-sm text-pastel-accent text-xs font-prompt font-medium rounded-full shadow-sm">
+                            Must Try
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-prompt font-semibold text-pastel-dark">Creamy Dirty</h3>
+                                <span class="text-lg font-prompt font-semibold text-pastel-accent">฿140</span>
+                            </div>
+                            <p class="text-xs text-pastel-dark/50 font-light flex items-center gap-1">
+                                <i class="fa-solid fa-snowflake"></i> เสิร์ฟเย็นไม่ใส่น้ำแข็ง • คั่วเข้ม • นมสูตรข้นเย็นจัด
+                            </p>
+                            <p class="text-sm text-pastel-dark/70 font-light leading-relaxed pt-2">
+                                นมสูตรพิเศษแช่เย็นจัดอุณหภูมิเกือบเยือกแข็ง ราดทับด้วยช็อตรีสเตรตโต้รสชาติกลมกล่อมและหวานปลายลิ้น
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="openQuickOrder('Creamy Dirty', 140, 'https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full py-3 rounded-xl bg-pastel-light text-pastel-dark hover:bg-pastel-accent hover:text-white font-prompt text-xs font-medium tracking-wide transition-all-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-info"></i> ปรับระดับความหวาน & สั่งเลย
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CUSTOMIZER SECTION -->
+    <section id="customize" class="py-24 bg-pastel-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-prompt tracking-widest font-bold text-pastel-accent uppercase">DIY YOUR CUP</span>
+                <h2 class="text-3xl sm:text-4xl font-prompt font-bold text-pastel-dark">ออกแบบสูตรแก้วโปรดในสไตล์คุณ</h2>
+                <div class="w-16 h-1 bg-pastel-accent mx-auto rounded-full"></div>
+                <p class="text-sm text-pastel-dark/60 font-light pt-2">
+                    คุณเป็นคนกำหนดกาแฟแก้วที่ใช่! ทดลองจัดสรรส่วนผสมจำลอง ระบบจะคำนวณและเตรียมรหัสสูตรพร้อมนำไปสั่งที่เคาน์เตอร์ได้ทันที
+                </p>
+            </div>
+
+            <!-- Customizer Box -->
+            <div class="bg-pastel-light/60 border border-pastel-border rounded-3xl p-6 sm:p-10 lg:p-12 max-w-5xl mx-auto shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Left column: Coffee Preview (Visual simulation using pure CSS and state-based overlays) -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-6">
+                        <div class="relative w-64 h-80 bg-white/40 backdrop-blur-sm rounded-3xl border border-white/60 shadow-lg p-6 flex flex-col justify-end items-center overflow-hidden">
+                            
+                            <!-- Liquid container inside the cup -->
+                            <div class="w-32 h-56 border-x-4 border-b-4 border-dashed border-pastel-accent/30 rounded-b-3xl relative flex flex-col justify-end overflow-hidden p-1">
+                                
+                                <!-- Coffee Layer -->
+                                <div id="preview-coffee-layer" class="w-full bg-[#5C4033] rounded-b-2xl transition-all duration-500 ease-in-out flex items-center justify-center text-[10px] text-white/50 font-prompt" style="height: 50%;">
+                                    Coffee
+                                </div>
+                                
+                                <!-- Milk Layer -->
+                                <div id="preview-milk-layer" class="w-full bg-[#FAF9F6]/80 border-b border-[#5C4033]/20 transition-all duration-500 ease-in-out flex items-center justify-center text-[10px] text-pastel-dark/50 font-prompt" style="height: 35%;">
+                                    Milk
+                                </div>
+
+                                <!-- Syrup Layer -->
+                                <div id="preview-syrup-layer" class="w-full bg-[#D4AF37]/50 border-b border-[#FAF9F6]/50 transition-all duration-500 ease-in-out flex items-center justify-center text-[10px] text-pastel-dark/80 font-prompt" style="height: 15%;">
+                                    Sweetness
+                                </div>
+                            </div>
+                            
+                            <!-- Cup Base/Stand -->
+                            <div class="w-40 h-3 bg-pastel-dark/10 rounded-full"></div>
+                            
+                            <!-- Summary badge in cup preview -->
+                            <div class="text-center pt-4">
+                                <span class="text-xs font-prompt font-bold text-pastel-dark" id="preview-cup-name">My Custom Brew</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right column: Controls & Customizations -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- 1. Coffee Bean Type -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-prompt font-semibold text-pastel-dark">1. เลือกประเภทเมล็ดกาแฟ</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <button onclick="selectBean('Soothe Blend', 50)" class="bean-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center active-bean-btn">
+                                    <span class="text-lg">☕</span>
+                                    <span>Soothe House Blend</span>
+                                    <span class="text-[10px] text-pastel-dark/50">ฟรี</span>
+                                </button>
+                                <button onclick="selectBean('Ethiopia Single', 80)" class="bean-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center">
+                                    <span class="text-lg">🌸</span>
+                                    <span>Ethiopia Yirgacheffe</span>
+                                    <span class="text-[10px] text-pastel-accent">+฿30</span>
+                                </button>
+                                <button onclick="selectBean('Decaf Blend', 50)" class="bean-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center">
+                                    <span class="text-lg">🌙</span>
+                                    <span>Decaf Sleepy</span>
+                                    <span class="text-[10px] text-pastel-accent">+฿15</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Milk Type -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-prompt font-semibold text-pastel-dark">2. เลือกประเภทนม / ตัวนำพาหลัก</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <button onclick="selectMilk('Whole Milk', 35)" class="milk-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center active-milk-btn">
+                                    <span class="text-lg">🥛</span>
+                                    <span>Fresh Whole Milk</span>
+                                    <span class="text-[10px] text-pastel-dark/50">ฟรี</span>
+                                </button>
+                                <button onclick="selectMilk('Oat Milk', 35)" class="milk-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center">
+                                    <span class="text-lg">🌾</span>
+                                    <span>Oat Milk (Barista)</span>
+                                    <span class="text-[10px] text-pastel-accent">+฿20</span>
+                                </button>
+                                <button onclick="selectMilk('No Milk', 0)" class="milk-btn px-4 py-3 rounded-xl border border-pastel-border bg-white text-xs font-prompt text-pastel-dark hover:border-pastel-accent transition-all duration-300 text-center font-medium shadow-sm flex flex-col gap-1 items-center">
+                                    <span class="text-lg">💧</span>
+                                    <span>No Milk (Water)</span>
+                                    <span class="text-[10px] text-pastel-dark/50">อเมริกาโน่</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Sweetness Level -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-prompt font-semibold text-pastel-dark flex justify-between">
+                                <span>3. ระดับความหวาน</span>
+                                <span id="sweetness-text" class="text-pastel-accent font-medium">100% (หวานปกติ)</span>
+                            </label>
+                            <input type="range" min="0" max="150" step="25" value="100" oninput="updateSweetness(this.value)" class="w-full h-2 bg-pastel-gray rounded-lg appearance-none cursor-pointer accent-pastel-accent">
+                            <div class="flex justify-between text-[10px] text-pastel-dark/60 font-prompt px-1">
+                                <span>0% ไม่หวาน</span>
+                                <span>50% หวานน้อย</span>
+                                <span>100% หวานปกติ</span>
+                                <span>150% หวานมาก</span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Order Action -->
+                        <div class="pt-6 border-t border-pastel-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-pastel-dark/50 font-light">ยอดรวมแก้วโปรดของคุณ</p>
+                                <p class="text-3xl font-prompt font-bold text-pastel-dark">฿<span id="custom-price">90</span></p>
+                            </div>
+                            <button onclick="orderCustomCup()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-pastel-accent text-white hover:bg-pastel-hover transition-all duration-300 font-prompt text-sm font-medium tracking-wide flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-solid fa-mug-saucer"></i> <span>ส่งสูตรสั่งบาริสต้า</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY & ATMOSPHERE SECTION -->
+    <section class="py-20 bg-pastel-light/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+                <div class="space-y-4 md:col-span-1 text-center md:text-left">
+                    <span class="text-xs font-prompt tracking-widest font-bold text-pastel-accent uppercase">VISIT OUR CORNER</span>
+                    <h3 class="text-3xl font-prompt font-bold text-pastel-dark">เก็บตกบรรยากาศดีๆ</h3>
+                    <p class="text-xs sm:text-sm text-pastel-dark/60 font-light leading-relaxed">
+                        การตกแต่งร้านแบบเอิร์ธโทนสีเทา สบายตา ทุกมุมผ่านการคิดมาเพื่อให้ลูกค้ามีความสุขที่สุดกับการผ่อนคลายในร้าน
+                    </p>
+                </div>
+                <div class="overflow-hidden rounded-2xl bg-pastel-gray aspect-[4/3] relative md:col-span-1 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=500" alt="Soothe Spot 1" class="w-full h-full object-cover hover:scale-110 transition-all duration-700">
+                </div>
+                <div class="overflow-hidden rounded-2xl bg-pastel-gray aspect-[4/3] relative md:col-span-1 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" alt="Soothe Spot 2" class="w-full h-full object-cover hover:scale-110 transition-all duration-700">
+                </div>
+                <div class="overflow-hidden rounded-2xl bg-pastel-gray aspect-[4/3] relative md:col-span-1 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500" alt="Soothe Spot 3" class="w-full h-full object-cover hover:scale-110 transition-all duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & FOOTER SECTION -->
+    <section id="contact" class="py-24 bg-pastel-cream border-t border-pastel-border/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left side: Contact info and hours -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-xs font-prompt tracking-widest font-bold text-pastel-accent uppercase">GET IN TOUCH</span>
+                        <h2 class="text-3xl font-prompt font-bold text-pastel-dark">แวะมาเติมพลังความสดชื่น</h2>
+                        <p class="text-sm text-pastel-dark/60 font-light leading-relaxed">
+                            ร้านตั้งอยู่ใจกลางเมือง เดินทางสะดวกด้วยระบบขนส่ง มีที่จอดรถครบครัน และพร้อมต้อนรับคุณด้วยกาแฟอุ่นๆ ในทุกช่วงเวลา
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-pastel-light text-pastel-accent flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-prompt font-semibold text-pastel-dark text-sm">สถานที่ตั้งร้าน</h4>
+                                <p class="text-xs sm:text-sm text-pastel-dark/60 mt-0.5 font-light">
+                                    123/45 ถนนนวลจันทร์ ซอยมินิมอล แขวงนวลจันทร์ กรุงเทพมหานคร 10230
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-pastel-light text-pastel-accent flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-prompt font-semibold text-pastel-dark text-sm">เวลาให้บริการ</h4>
+                                <p class="text-xs sm:text-sm text-pastel-dark/60 mt-0.5 font-light">
+                                    จันทร์ - ศุกร์ : 07:00 น. - 17:00 น.<br>
+                                    เสาร์ - อาทิตย์ : 08:00 น. - 18:00 น.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-pastel-light text-pastel-accent flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-prompt font-semibold text-pastel-dark text-sm">สายด่วนติดต่อเรา</h4>
+                                <p class="text-xs sm:text-sm text-pastel-dark/60 mt-0.5 font-light">
+                                    02-123-4567 / 089-765-4321
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="space-y-3 pt-4">
+                        <p class="text-xs font-prompt font-semibold text-pastel-dark/70">ติดตามข่าวสารและโปรโมชั่น:</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-pastel-light hover:bg-pastel-accent hover:text-white text-pastel-dark/70 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-facebook-f text-sm"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-pastel-light hover:bg-pastel-accent hover:text-white text-pastel-dark/70 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-instagram text-sm"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-pastel-light hover:bg-pastel-accent hover:text-white text-pastel-dark/70 flex items-center justify-center transition-all duration-300">
+                                <i class="fa-brands fa-line text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Message and Reservation Form -->
+                <div class="lg:col-span-7 bg-pastel-light/40 border border-pastel-border p-6 sm:p-8 rounded-2xl shadow-sm space-y-6">
+                    <h3 class="text-xl font-prompt font-bold text-pastel-dark">จองโต๊ะหรือสอบถามข้อมูล</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-prompt font-medium text-pastel-dark/70 mb-1">ชื่อของคุณ</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-pastel-border bg-white text-sm text-pastel-dark placeholder:text-pastel-dark/30 focus:outline-none focus:border-pastel-accent focus:ring-1 focus:ring-pastel-accent transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-prompt font-medium text-pastel-dark/70 mb-1">เบอร์โทรศัพท์</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-pastel-border bg-white text-sm text-pastel-dark placeholder:text-pastel-dark/30 focus:outline-none focus:border-pastel-accent focus:ring-1 focus:ring-pastel-accent transition-all duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-prompt font-medium text-pastel-dark/70 mb-1">เรื่องที่ต้องการติดต่อ</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-pastel-border bg-white text-sm text-pastel-dark/70 focus:outline-none focus:border-pastel-accent focus:ring-1 focus:ring-pastel-accent transition-all duration-300">
+                                <option>สำรองที่นั่ง / จัดงานพิเศษ</option>
+                                <option>สอบถามข้อมูลแฟรนไชส์</option>
+                                <option>ติดต่อบาริสต้า / สั่งล่วงหน้า</option>
+                                <option>อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-prompt font-medium text-pastel-dark/70 mb-1">รายละเอียดข้อความ</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-pastel-border bg-white text-sm text-pastel-dark placeholder:text-pastel-dark/30 focus:outline-none focus:border-pastel-accent focus:ring-1 focus:ring-pastel-accent transition-all duration-300" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-full bg-pastel-dark text-pastel-cream font-prompt text-sm tracking-wider font-semibold hover:bg-pastel-accent transition-all duration-300 shadow-md">
+                            ส่งข้อมูลติดต่อ
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Copyright footer -->
+            <div class="mt-20 pt-8 border-t border-pastel-border flex flex-col sm:flex-row items-center justify-between text-xs text-pastel-dark/50 font-light gap-4">
+                <p>&copy; 2026 SOOTHE Coffee Space. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-pastel-accent transition-all-300">นโยบายความเป็นส่วนตัว</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-pastel-accent transition-all-300">เงื่อนไขการใช้บริการ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE NOTIFICATION BANNERS & MODALS -->
+    <!-- Quick Order Modal -->
+    <div id="quick-order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-pastel-dark/60 backdrop-blur-sm transition-all duration-300">
+        <div class="bg-pastel-cream rounded-3xl overflow-hidden w-full max-w-lg border border-pastel-border shadow-2xl transition-transform duration-300 scale-95" id="modal-container">
+            <!-- Header Image of Selected Menu -->
+            <div class="h-48 relative bg-pastel-gray">
+                <img id="modal-img" src="" alt="Selected Menu Item" class="w-full h-full object-cover">
+                <button onclick="closeQuickOrder()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/85 text-pastel-dark flex items-center justify-center hover:bg-pastel-accent hover:text-white transition-all duration-300 shadow-md">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Title & Price -->
+                <div class="flex items-center justify-between border-b border-pastel-border pb-4">
+                    <div>
+                        <h3 class="text-2xl font-prompt font-bold text-pastel-dark" id="modal-title">Menu Name</h3>
+                        <p class="text-xs text-pastel-dark/50 mt-1">สูตรซิกเนเจอร์พร้อมเสิร์ฟ</p>
+                    </div>
+                    <span class="text-2xl font-prompt font-bold text-pastel-accent" id="modal-price">฿0</span>
+                </div>
+
+                <!-- Customizations Options -->
+                <div class="space-y-4">
+                    <!-- Serving Temperature -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-prompt font-semibold text-pastel-dark uppercase tracking-wider">อุณหภูมิการเสิร์ฟ</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="setServeTemp('cold')" id="temp-cold" class="py-2.5 rounded-xl border border-pastel-accent text-xs font-prompt font-medium text-pastel-accent bg-pastel-accent/10 transition-all-300 text-center flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-snowflake"></i> <span>เสิร์ฟเย็น (Iced)</span>
+                            </button>
+                            <button type="button" onclick="setServeTemp('hot')" id="temp-hot" class="py-2.5 rounded-xl border border-pastel-border text-xs font-prompt font-medium text-pastel-dark bg-white hover:border-pastel-accent transition-all-300 text-center flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-mug-hot"></i> <span>เสิร์ฟร้อน (Hot)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sweetness selection -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-prompt font-semibold text-pastel-dark uppercase tracking-wider flex justify-between">
+                            <span>ระดับความหวาน</span>
+                            <span id="modal-sweet-label" class="text-pastel-accent">100% (ปกติ)</span>
+                        </label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setModalSweetness(0)" class="modal-sweet-btn py-2 text-xs font-prompt border border-pastel-border rounded-lg bg-white text-pastel-dark hover:border-pastel-accent transition-all">0%</button>
+                            <button onclick="setModalSweetness(50)" class="modal-sweet-btn py-2 text-xs font-prompt border border-pastel-border rounded-lg bg-white text-pastel-dark hover:border-pastel-accent transition-all">50%</button>
+                            <button onclick="setModalSweetness(100)" class="modal-sweet-btn py-2 text-xs font-prompt border border-pastel-accent rounded-lg bg-pastel-accent/10 text-pastel-accent hover:border-pastel-accent transition-all font-semibold">100%</button>
+                            <button onclick="setModalSweetness(120)" class="modal-sweet-btn py-2 text-xs font-prompt border border-pastel-border rounded-lg bg-white text-pastel-dark hover:border-pastel-accent transition-all">120%</button>
+                        </div>
+                    </div>
+
+                    <!-- Milk Option inside popup -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-prompt font-semibold text-pastel-dark uppercase tracking-wider">นมเสริมพิเศษ</label>
+                        <select id="modal-milk" onchange="recalculateModalPrice()" class="w-full px-3 py-2.5 rounded-xl border border-pastel-border bg-white text-xs text-pastel-dark font-prompt focus:outline-none focus:border-pastel-accent">
+                            <option value="0">นมสดพรีเมียม (สูตรมาตรฐาน)</option>
+                            <option value="20">นมโอ๊ตออร์แกนิก (+฿20)</option>
+                            <option value="15">นมอัลมอนด์ (+฿15)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Footer with CTA -->
+                <div class="pt-4 border-t border-pastel-border flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[10px] text-pastel-dark/50">รวมราคาแก้วนี้</p>
+                        <p class="text-2xl font-prompt font-bold text-pastel-dark" id="modal-total-price">฿0</p>
+                    </div>
+                    <button onclick="confirmOrder()" class="px-8 py-3.5 rounded-full bg-pastel-dark hover:bg-pastel-accent text-pastel-cream text-sm font-prompt font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-cart-shopping"></i> ยืนยันคำสั่งซื้อ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast (Modern replacements for alerts) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[200] transform translate-y-20 opacity-0 transition-all duration-500 ease-out flex items-center gap-3 bg-pastel-dark text-pastel-cream px-6 py-4 rounded-2xl shadow-xl max-w-sm">
+        <span class="w-8 h-8 rounded-full bg-pastel-accent flex items-center justify-center text-sm" id="toast-icon">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <div>
+            <h4 class="font-prompt font-semibold text-sm" id="toast-title">สำเร็จ!</h4>
+            <p class="text-xs text-pastel-cream/80 mt-0.5" id="toast-desc">ทำรายการเสร็จสิ้นเรียบร้อย</p>
+        </div>
+    </div>
+
+    <!-- CLIENT SIDE LOGIC & INTERACTIONS -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-xl';
+            }
+        }
+
+        // --- Custom Toast Notification ---
+        function showNotification(title, message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastDesc.textContent = message;
+
+            if (isSuccess) {
+                toastIcon.className = "w-8 h-8 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-sm";
+                toastIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+            } else {
+                toastIcon.className = "w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm";
+                toastIcon.innerHTML = `<i class="fa-solid fa-circle-info"></i>`;
+            }
+
+            // Animate In
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Animate Out after 3.5 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // --- COFFEE CUSTOMIZER LOGIC ---
+        let customizerState = {
+            bean: 'Soothe Blend',
+            beanPrice: 50,
+            milk: 'Whole Milk',
+            milkPrice: 35,
+            sweetness: 100, // 0 to 150
+            totalPrice: 90
+        };
+
+        function selectBean(beanName, basePrice) {
+            // Update UI buttons
+            const buttons = document.querySelectorAll('.bean-btn');
+            buttons.forEach(btn => btn.classList.remove('active-bean-btn', 'border-pastel-accent', 'bg-pastel-accent/10'));
+            
+            // Find clicked button
+            event.currentTarget.classList.add('active-bean-btn', 'border-pastel-accent', 'bg-pastel-accent/10');
+            
+            customizerState.bean = beanName;
+            
+            // Coffee premium pricing
+            if (beanName === 'Ethiopia Single') {
+                customizerState.beanPrice = 80;
+            } else if (beanName === 'Decaf Blend') {
+                customizerState.beanPrice = 65;
+            } else {
+                customizerState.beanPrice = 50;
+            }
+            
+            recalculateCustomizer();
+        }
+
+        function selectMilk(milkName, basePrice) {
+            // Update UI buttons
+            const buttons = document.querySelectorAll('.milk-btn');
+            buttons.forEach(btn => btn.classList.remove('active-milk-btn', 'border-pastel-accent', 'bg-pastel-accent/10'));
+            
+            // Find clicked button
+            event.currentTarget.classList.add('active-milk-btn', 'border-pastel-accent', 'bg-pastel-accent/10');
+            
+            customizerState.milk = milkName;
+            
+            // Milk pricing
+            if (milkName === 'Oat Milk') {
+                customizerState.milkPrice = 55; // 35 base + 20 premium
+            } else if (milkName === 'No Milk') {
+                customizerState.milkPrice = 25; // black coffee adjusted
+            } else {
+                customizerState.milkPrice = 35; // Standard milk
+            }
+            
+            recalculateCustomizer();
+        }
+
+        function updateSweetness(value) {
+            const sweetText = document.getElementById('sweetness-text');
+            let label = `${value}% `;
+            if (value == 0) label += '(ไม่หวานเลย)';
+            else if (value <= 50) label += '(หวานน้อย)';
+            else if (value == 100) label += '(หวานปกติ)';
+            else label += '(หวานมาก)';
+            
+            sweetText.textContent = label;
+            customizerState.sweetness = parseInt(value);
+            
+            recalculateCustomizer();
+        }
+
+        function recalculateCustomizer() {
+            // Calculate total based on states
+            const baseSum = customizerState.beanPrice + customizerState.milkPrice;
+            customizerState.totalPrice = baseSum;
+            
+            // Display price
+            document.getElementById('custom-price').textContent = customizerState.totalPrice;
+            
+            // Update Visual Preview Heights & Colors dynamically
+            const coffeeLayer = document.getElementById('preview-coffee-layer');
+            const milkLayer = document.getElementById('preview-milk-layer');
+            const syrupLayer = document.getElementById('preview-syrup-layer');
+            const cupNameBadge = document.getElementById('preview-cup-name');
+            
+            // Set dynamic cup title
+            let cupText = customizerState.milk === 'No Milk' ? 'Americano' : 'Soothe Latte';
+            cupNameBadge.textContent = `${cupText} (฿${customizerState.totalPrice})`;
+
+            // Modify height layouts based on selection
+            if (customizerState.milk === 'No Milk') {
+                // Black Coffee
+                coffeeLayer.style.height = "85%";
+                coffeeLayer.style.backgroundColor = "#2F1E16";
+                coffeeLayer.textContent = `${customizerState.bean}`;
+                
+                milkLayer.style.height = "0%";
+                milkLayer.textContent = "";
+            } else {
+                // Milk-based coffee
+                coffeeLayer.style.height = "55%";
+                coffeeLayer.style.backgroundColor = "#5C4033";
+                coffeeLayer.textContent = `Espresso (${customizerState.bean})`;
+                
+                milkLayer.style.height = "35%";
+                milkLayer.textContent = `${customizerState.milk}`;
+            }
+
+            // Sweetness syrup representation
+            if (customizerState.sweetness === 0) {
+                syrupLayer.style.height = "0%";
+                syrupLayer.textContent = "";
+            } else {
+                const calculatedSyrupHeight = (customizerState.sweetness / 150) * 20; // max 20% visual height
+                syrupLayer.style.height = `${calculatedSyrupHeight}%`;
+                syrupLayer.textContent = `Sweet (${customizerState.sweetness}%)`;
+            }
+        }
+
+        function orderCustomCup() {
+            showNotification(
+                "รับสูตรปรุงสำเร็จ!",
+                `สูตร: ${customizerState.bean} + ${customizerState.milk} ความหวาน ${customizerState.sweetness}% ถูกส่งเข้าคิวแล้ว!`
+            );
+        }
+
+        // --- QUICK ORDER POPUP LOGIC ---
+        let currentModalItem = {
+            name: '',
+            basePrice: 0,
+            temp: 'cold',
+            sweetness: 100,
+            extraMilkPrice: 0
+        };
+
+        function openQuickOrder(name, price, imgUrl) {
+            currentModalItem.name = name;
+            currentModalItem.basePrice = price;
+            currentModalItem.temp = 'cold';
+            currentModalItem.sweetness = 100;
+            currentModalItem.extraMilkPrice = 0;
+
+            // Fill popup elements
+            document.getElementById('modal-title').textContent = name;
+            document.getElementById('modal-price').textContent = `฿${price}`;
+            document.getElementById('modal-img').src = imgUrl;
+            document.getElementById('modal-img').onerror = function() {
+                this.src = "https://placehold.co/500x300/E1E0DC/3A3A3A?text=Coffee";
+            };
+            document.getElementById('modal-milk').value = "0";
+
+            // Set default button styling
+            setServeTemp('cold');
+            setModalSweetness(100);
+
+            // Open Modal with smooth opacity
+            const modal = document.getElementById('quick-order-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            }, 50);
+
+            recalculateModalPrice();
+        }
+
+        function closeQuickOrder() {
+            const modal = document.getElementById('quick-order-modal');
+            const container = document.getElementById('modal-container');
+            
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 150);
+        }
+
+        function setServeTemp(temp) {
+            currentModalItem.temp = temp;
+            const coldBtn = document.getElementById('temp-cold');
+            const hotBtn = document.getElementById('temp-hot');
+
+            if (temp === 'cold') {
+                coldBtn.className = "py-2.5 rounded-xl border border-pastel-accent text-xs font-prompt font-medium text-pastel-accent bg-pastel-accent/10 transition-all-300 text-center flex items-center justify-center gap-2";
+                hotBtn.className = "py-2.5 rounded-xl border border-pastel-border text-xs font-prompt font-medium text-pastel-dark bg-white hover:border-pastel-accent transition-all-300 text-center flex items-center justify-center gap-2";
+            } else {
+                hotBtn.className = "py-2.5 rounded-xl border border-pastel-accent text-xs font-prompt font-medium text-pastel-accent bg-pastel-accent/10 transition-all-300 text-center flex items-center justify-center gap-2";
+                coldBtn.className = "py-2.5 rounded-xl border border-pastel-border text-xs font-prompt font-medium text-pastel-dark bg-white hover:border-pastel-accent transition-all-300 text-center flex items-center justify-center gap-2";
+            }
+        }
+
+        function setModalSweetness(val) {
+            currentModalItem.sweetness = val;
+            const label = document.getElementById('modal-sweet-label');
+            let desc = `${val}% `;
+            if (val === 0) desc += '(ไม่หวานเลย)';
+            else if (val === 50) desc += '(หวานน้อย)';
+            else if (val === 100) desc += '(ปกติ)';
+            else desc += '(เพิ่มหวาน)';
+            label.textContent = desc;
+
+            // Highlight chosen button
+            const buttons = document.querySelectorAll('.modal-sweet-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === `${val}%`) {
+                    btn.className = "modal-sweet-btn py-2 text-xs font-prompt border border-pastel-accent rounded-lg bg-pastel-accent/10 text-pastel-accent hover:border-pastel-accent transition-all font-semibold";
+                } else {
+                    btn.className = "modal-sweet-btn py-2 text-xs font-prompt border border-pastel-border rounded-lg bg-white text-pastel-dark hover:border-pastel-accent transition-all";
+                }
+            });
+        }
+
+        function recalculateModalPrice() {
+            const milkSelect = document.getElementById('modal-milk');
+            currentModalItem.extraMilkPrice = parseInt(milkSelect.value);
+
+            const total = currentModalItem.basePrice + currentModalItem.extraMilkPrice;
+            document.getElementById('modal-total-price').textContent = `฿${total}`;
+        }
+
+        function confirmOrder() {
+            closeQuickOrder();
+            showNotification(
+                "สั่งออเดอร์สำเร็จ!", 
+                `จัดเตรียมเมนู ${currentModalItem.name} (${currentModalItem.temp === 'cold' ? 'เย็น' : 'ร้อน'}) ความหวาน ${currentModalItem.sweetness}% เรียบร้อยแล้ว!`
+            );
+        }
+
+        // Contact Form Submission Handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            showNotification("ส่งข้อความสำเร็จ", "เราจะติดต่อคุณกลับโดยเร็วที่สุด ขอบคุณครับ!");
+            event.target.reset();
+        }
+
+        // Initialize default UI values on load
+        window.onload = function() {
+            recalculateCustomizer();
+        }
+    </script>
+
+    <!-- Custom Tailwind Active Classes (Needed for custom styles references in JS) -->
+    <style>
+        .active-bean-btn {
+            border-color: #8C8275 !important;
+            background-color: rgba(140, 130, 117, 0.1) !important;
+        }
+        .active-milk-btn {
+            border-color: #8C8275 !important;
+            background-color: rgba(140, 130, 117, 0.1) !important;
+        }
+    </style>
+</body>
+</html>
